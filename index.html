@@ -129,7 +129,7 @@ try {
   for (const k of KINDS) { const n = Number(d.solved?.[k]); if (n >= 1) solved[k] = Math.min(9999, Math.floor(n)); }
 } catch {}
 function save() { try { localStorage.setItem(SAVE, JSON.stringify({ v: 3, best, solved, odd, visited })); } catch {} }
-const opened = () => Math.min(STAGES.length, Math.max(Object.keys(best).length + 1, +location.hash.slice(1) || 1));   // 시험판: 주소 끝에 #21을 붙이면 그 단계까지 열린다
+const opened = () => Math.min(STAGES.length, Math.max(Object.keys(best).length + 1, location.protocol === 'file:' && +location.hash.slice(1) || 1));   // 내 컴퓨터에서 파일로 열 때만 주소 끝의 #21이 그 단계까지 연다(시험용)
 let stage = opened();
 // 복사기 그림은 blender/game.py로 뽑는다. DOOR_AT[i]는 i번째 덮개 그림이 그려진 S.door 값
 const DOOR_AT = [1, .97, .88, .74, .56, .36, .16, -.04, -.24], img = {};
